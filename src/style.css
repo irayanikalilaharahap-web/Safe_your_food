@@ -1,0 +1,135 @@
+:root{--maroon:#990033;--blue:#BFDFFF;--lblue:#D9EBFF;--yellow:#FFFFAA;--cream:#FFF0A8;--orange:#FFA500}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--yellow);color:var(--maroon);min-height:100vh}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700}
+button{font-family:inherit;cursor:pointer;border:0;color:var(--maroon);font-weight:700}
+a{color:inherit;text-decoration:none}
+
+/* Navbar */
+header{background:var(--blue);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:9px 30px 9px 18px}
+.logo{background:#fff;border-radius:30px;padding:3px 14px;font-family:'Playfair Display',serif;font-size:21px;font-style:italic;display:inline-block;line-height:1.25}
+.logo .a{background:linear-gradient(90deg,#7a8fe0,#b89be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .b{background:linear-gradient(90deg,#ff9a3c,#c0392b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:flex;gap:4px}
+.menu a{padding:6px 13px;border-radius:20px;font-size:11.5px;font-weight:700}
+.menu a:hover{background:rgba(255,255,255,.6)}
+.menu a.active{background:var(--maroon);color:var(--cream)}
+.burger{display:none;width:64px;height:34px;border-radius:20px;background:#fff;font-size:20px;color:var(--maroon)}
+
+/* Layout */
+main{max-width:760px;margin:0 auto;padding:25px 18px 60px}
+.hero{background:var(--orange);border-radius:24px;padding:20px 28px;min-height:276px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:40px;line-height:1.12;margin-bottom:14px}
+.hero p{max-width:320px;font-size:13px;line-height:1.55;margin-bottom:18px}
+.btn{background:var(--blue);padding:10px 26px;border-radius:30px;font-size:12px;transition:.15s}
+.btn:hover{background:#a9d1fb;transform:translateY(-1px)}
+.btn.saved{background:var(--cream)}
+.photo{background:var(--lblue);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:700;position:relative;overflow:hidden;color:var(--maroon)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .photo{width:236px;height:236px;border-radius:50%;flex-shrink:0}
+.title{display:inline-block;background:#fff;padding:3px 50px 3px 12px;border-radius:8px;font-size:22px;margin:32px 0 12px}
+.title.w{padding-right:78px}
+
+/* Kategori */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{background:#fff;border-radius:18px;padding:10px 10px 12px;text-align:center;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.15s;cursor:pointer}
+.cat:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(153,0,51,.15)}
+.cat .photo{width:160px;height:160px;border-radius:50%;max-width:100%}
+
+/* Resep */
+.recipes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(153,0,51,.15)}
+.card .photo{height:117px;border-radius:0}
+.card .body{padding:12px 12px 14px;display:flex;flex-direction:column;flex:1;min-height:145px}
+.card h3{font-size:15.5px;line-height:1.25;margin-bottom:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--blue)}
+.chip.g{background:var(--orange)}
+.card .btn{align-self:flex-end;margin-top:auto;padding:7px 16px;font-size:11px}
+
+/* Cara kerja */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:#fff;border-radius:16px;padding:14px 15px 18px}
+.step h3{font-size:16px;margin-bottom:6px}
+.step p{font-size:12px;line-height:1.5}
+
+#toast{position:fixed;bottom:84px;left:50%;transform:translate(-50%,20px);background:var(--maroon);color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90%}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.bottom{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;justify-content:space-around;padding:8px 4px;z-index:30;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
+.bottom a{font-size:12px;font-weight:700;padding:9px 12px;border-radius:20px}
+.bottom a.active{background:var(--maroon);color:var(--cream)}
+
+/* Mobile */
+@media(max-width:700px){
+ .nav{padding:9px 14px}
+ .burger{display:block}
+ .menu{display:none}
+ .menu.open{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--blue);flex-direction:column;padding:8px 18px 14px;box-shadow:0 8px 12px rgba(0,0,0,.1)}
+ body{padding-bottom:64px}
+ main{padding:20px 16px 40px}
+ .hero{flex-direction:column;align-items:stretch;padding:24px 22px}
+ .hero h1{font-size:34px}
+ .hero .btn{width:100%;padding:12px}
+ .hero .photo{width:100%;height:170px;border-radius:50%/50%;order:3}
+ .cats{gap:8px}.cat .photo{width:80px;height:80px}
+ .recipes{grid-template-columns:repeat(2,1fr)}
+ .recipes .card:nth-child(n+3){display:none}
+ .steps{grid-template-columns:1fr}
+ .bottom{display:flex}
+ .title,.title.w{padding-right:30px}
+}
+/* ===== Tambahan untuk halaman Bahan, Resep, Simpanan, Tips, Masuk ===== */
+body.cream{background:var(--cream)}
+.auth{display:flex;align-items:center;gap:6px;margin-left:8px;font-size:11.5px;font-weight:700}
+.btn.sm{padding:6px 14px;font-size:11px}.btn.wide{display:block;width:70%;margin:6px auto 0;padding:13px;font-size:13px}
+.pg{font-size:30px;line-height:1.15;margin-bottom:4px}.sub{font-size:12.5px;margin-bottom:18px}.sub.top{margin:20px 0 0}
+.t2{font-size:20px;margin:6px 0 8px}h2.t2{font-family:'Playfair Display',serif}
+.muted{opacity:.75}.note{text-align:center;font-size:11px;margin:10px 0}.note.l{text-align:left}
+.panel{background:#fff;border-radius:20px;overflow:hidden;margin-bottom:16px}
+.panel>h3{background:var(--maroon);color:var(--cream);padding:12px 18px;font-size:16px}.pb{padding:14px 18px 18px;font-size:12.5px}
+input[type=text],input[type=number],input[type=password],input[type=search],select,textarea{width:100%;font:inherit;font-size:12.5px;color:var(--maroon);border:1.5px solid #e6b3c3;border-radius:12px;padding:9px 12px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--maroon);outline-offset:1px}::placeholder{color:#c0698a}textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:10px;margin-bottom:10px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:700;margin:6px 0 12px}.chk input,.stock input,.ing input{accent-color:var(--maroon)}.chk input{margin-top:3px}
+.stock{list-style:none;margin-top:14px}.stock li{display:flex;align-items:center;gap:6px;padding:6px 0}.stock label{flex:1}.stock b{margin-right:6px}
+.lnk{background:none;font-size:11px;padding:2px 6px}.lnk:hover{text-decoration:underline}
+.qs{display:flex;gap:10px;margin-bottom:12px}.plus{width:44px;border-radius:50%;background:var(--blue);font-size:20px}
+.selchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.pks{display:flex;flex-wrap:wrap;gap:6px}
+.pk{background:none;border-radius:20px;padding:6px 14px;font-size:12px;font-weight:700;transition:.12s}.pk:hover{background:var(--lblue)}
+.pk.on{background:var(--maroon);color:var(--cream)}.pk.s{background:var(--blue);padding:4px 12px;display:inline-flex;align-items:center;gap:2px}
+.grp{font-weight:700;margin:12px 0 6px}
+.recipes.all .card:nth-child(n+3){display:flex}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 13px 'Playfair Display',serif}
+.card .foot .btn{margin:0;align-self:auto}
+.info{background:var(--blue);border-radius:16px;padding:14px 20px;margin:20px 0}.info p{font-size:12px;margin-top:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:14px}
+.photo.big{height:250px;border-radius:22px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#fff;border-radius:14px;padding:9px 14px;font-size:11.5px}.stat b{display:block;font:700 19px 'Playfair Display',serif}.stat.w{grid-column:1/-1;font-size:11px}
+.ing{list-style:none}.ing li{padding:7px 0;border-bottom:1px solid #f0c9d6}.ing label{display:flex;gap:10px;align-items:center}.ing input{width:18px;height:18px}
+.steps div{margin-bottom:8px}.steps b{display:block}
+.emptybox{background:#fff;border-radius:20px;padding:20px 22px}.emptybox p{font-size:12.5px;margin:6px 0 14px}
+.chip.big{font-size:12px;padding:6px 14px}
+.f{display:block;font-weight:700;margin-top:12px}.f input,.f textarea{margin-top:5px;font-weight:500}
+.drop{border:2px dashed var(--maroon);border-radius:16px;padding:16px;text-align:center;font-weight:700;cursor:pointer;display:block;margin:12px 0}
+.feature{background:#fff;border-radius:20px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-bottom:16px}
+.feature .photo{height:190px;border-radius:18px}.feature h2{font-size:22px;margin-bottom:8px}.feature p{font-size:12.5px;line-height:1.55;margin-bottom:14px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tip{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.tip .photo{height:110px}.tb{padding:10px 14px 14px;flex:1}.tb h3{font-size:16px;margin-bottom:4px}.tb p{font-size:12px;line-height:1.5}
+.tip.alt{background:var(--blue)}.tip.alt .photo{background:#fff}
+.authcard{max-width:400px;margin:18px auto 0}.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--blue);border-radius:30px;padding:4px;margin-bottom:6px}
+.seg button{background:none;border-radius:30px;padding:8px;font-size:12px}.seg button.on{background:var(--maroon);color:var(--cream)}
+.err{background:#ffe0e8;border-radius:10px;padding:8px 12px;font-weight:700;font-size:12px;margin-top:12px}.hint{font-size:11px;margin-top:6px;opacity:.8}
+.authcard .btn.wide{width:100%;margin-top:16px}
+@media(max-width:700px){
+ .auth{margin:8px 0 0}.row{grid-template-columns:1fr}.btn.wide{width:100%}
+ .detail,.feature{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.pg{font-size:26px}
+ .card .foot{flex-direction:column;align-items:flex-start}.card .foot .btn{align-self:flex-end}
+}
+.auth .btn{background:#fff}.auth .btn:hover{background:var(--maroon);color:var(--cream)}
+/* huruf miring di logo tidak terpotong lagi (Safe / Food) */
+.logo .a,.logo .b{padding-right:.12em;margin-right:-.12em}

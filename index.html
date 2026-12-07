@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Your Food – Beranda</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo" aria-label="Safe Your Food"><span class="a">Safe</span> <span class="b">Your Food</span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <nav class="menu" id="menu"><a href="index.html" class="active">Beranda</a><a href="bahan.html">Bahan</a><a href="resep.html">Resep</a><a href="simpanan.html">Simpanan</a><a href="tips.html">Tips</a><span class="auth" id="auth"></span></nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h1>Sisa di kulkas,<br>jadi makan enak.</h1>
+      <p>Pilih bahan yang kamu punya, dapatkan ide masakan praktis, lalu lihat berapa gram makanan yang berhasil kamu selamatkan.</p>
+      <button class="btn" id="btnMulai">Mulai cari resep</button>
+    </div>
+    <div class="photo" data-photo="hero">Foto masakan utama</div>
+  </section>
+
+  <!-- Kategori bahan -->
+  <h2 class="title w" id="kategori">Mulai dari bahan apa?</h2>
+  <section class="cats" id="cats"></section>
+
+  <!-- Resep populer -->
+  <h2 class="title">Resep populer</h2>
+  <section class="recipes" id="recipes"></section>
+
+  <!-- Cara kerja -->
+  <h2 class="title">Cara kerjanya</h2>
+  <section class="steps">
+    <div class="step"><h3>Centang bahan</h3><p>Tandai bahan sisa di kulkas atau dapurmu.</p></div>
+    <div class="step"><h3>Lihat resep</h3><p>Kami cocokkan dengan resep sederhana yang paling pas.</p></div>
+    <div class="step"><h3>Hitung dampak</h3><p>Estimasi gram makanan yang tidak jadi sampah.</p></div>
+  </section>
+</main>
+
+<nav class="bottom" id="bottom"><a href="index.html" class="active">Beranda</a><a href="bahan.html">Bahan</a><a href="resep.html">Resep</a><a href="simpanan.html">Simpanan</a><a href="tips.html">Tips</a></nav>
+<div id="toast"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
