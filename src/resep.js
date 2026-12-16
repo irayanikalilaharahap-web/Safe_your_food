@@ -1,18 +1,18 @@
 /* Halaman Resep: daftar cocok, detail, dan form bagikan resep */
 import { $, esc, toast, user, getData, requireLogin, buildNav, bindPhotos, cardEl, isSaved, toggleSave, allRecipes, timeTxt, rec, refreshRecipes } from './common.js';
-import { api } from './api.js';
+import { api } from './api.js'; //com
 
 const app = $('#app');
 const lines = id => $(id).value.split('\n').map(s => s.trim()).filter(Boolean);
 const err = m => { $('#e').innerHTML = `<div class="err">${esc(m)}</div>`; };
 
-async function deleteMine(id) {
+async function deleteMine(id) { //menghapus resep
   if (!confirm('Hapus resep ini dari komunitas?')) return;
   try { await api('DELETE', '/recipes/' + encodeURIComponent(id)); await refreshRecipes(); }
   catch (e) { return toast(e.message); }
   toast('Resep dihapus.'); location.hash = '';
 }
-
+//tmpilkan resep komunit
 const COM_MAX = 10;   // resep komunitas yang tampil; sisanya dicari lewat kotak pencarian
 let comQuery = '';
 function communityView(list) {
@@ -51,6 +51,7 @@ function listView() {
   const t = $('#tgl'); if (t) t.onclick = () => { showAll = !showAll; listView(); };
 }
 
+//tampilkan detail resep 
 function detailView(r) {
   const paint = () => { const b = $('#sv'), on = isSaved(r.id); b.textContent = on ? 'Tersimpan' : 'Simpan'; b.classList.toggle('saved', on); };
   app.innerHTML = `<a class="btn sm" href="#" id="back">Kembali ke resep utama</a>
@@ -71,7 +72,7 @@ function detailView(r) {
   bindPhotos(app); paint();
   $('#sv').onclick = () => { if (toggleSave(r.id) != null) paint(); };
 }
-
+//form bagikan dan edit resep
 function shareView(edit = null) {
   if (!requireLogin()) return;
   app.innerHTML = `<a class="btn sm" href="#" id="back">Kembali ke resep utama</a><h1 class="pg">${edit ? 'Edit resepmu' : 'Bagikan ide resepmu'}</h1><p class="sub">${edit ? 'Ubah resepmu, lalu simpan perubahannya.' : 'Resepmu akan langsung tampil di bagian Resep komunitas.'}</p>
@@ -94,6 +95,7 @@ function shareView(edit = null) {
     <label class="chk"><input type="checkbox" id="ro"> Foto dan resep ini milik saya, atau saya mencantumkan sumbernya</label>
     <div id="e"></div>
     <div class="actions"><button class="btn" id="send" type="button">${edit ? 'Simpan perubahan' : 'Kirim resep'}</button><a class="btn sm" href="#" id="cancel">Batal</a>${edit ? '<button type="button" class="lnk" id="delr">Hapus resep ini</button>' : ''}</div></div></section>`;
+  //pengaturan foto
   const OW = 800, OH = 500;
   const ed = { img: null, zoom: 1, min: 1, u: .5, v: .5 };
   const crop = $('#crop'), ci = $('#ci');
@@ -147,7 +149,7 @@ function shareView(edit = null) {
     im.onload = () => { const z = ed.zoom; ed.img = im; ci.src = url; $('#bgb').style.backgroundImage = `url(${url})`; ed.u = .5; ed.v = .5; setZoom(z); };
     im.src = url;
   };
-  const ptrs = new Map(); let last = null;
+  const ptrs = new Map(); let last = null; // menggeser dan memperbesar foto dengan jari/maouse
   crop.onpointerdown = e => {
     if (!ed.img) return; crop.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     last = ptrs.size === 2 ? { d: Math.hypot(...[...ptrs.values()].reduce((a, p, i) => i ? [a[0] - p.x, a[1] - p.y] : [p.x, p.y], [])), z: ed.zoom } : null;
@@ -169,7 +171,7 @@ function shareView(edit = null) {
   };
   crop.addEventListener('wheel', e => { if (!ed.img) return; e.preventDefault(); setZoom(ed.zoom - e.deltaY * .002); }, { passive: false });
   window.addEventListener('resize', layout);
-  const exportPhoto = () => {
+  const exportPhoto = () => { //menyimpan foto hasil edit 
     const L = layout(); if (!L) return '';
     const k = OW / L.W, c = document.createElement('canvas'); c.width = OW; c.height = OH;
     const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, OW, OH);
@@ -178,7 +180,7 @@ function shareView(edit = null) {
     return c.toDataURL('image/jpeg', .85);
   };
 
-  if (edit) {
+  if (edit) { //isi edit resep
     $('#rn').value = edit.name; $('#rm').value = edit.time || '';
     $('#ri').value = edit.ing.join('\n'); $('#rs').value = edit.steps.join('\n'); $('#ro').checked = true;
     if (edit.photo) {
@@ -201,7 +203,7 @@ function shareView(edit = null) {
 
   if (edit) $('#delr').onclick = () => deleteMine(edit.id);
 
-  $('#send').onclick = async () => {
+  $('#send').onclick = async () => { //mengirim simpan resep
     const n = $('#rn').value.trim(), I = lines('#ri'), S = lines('#rs');
     if (!n || !I.length || !S.length) return err('Nama resep, bahan, dan langkah wajib diisi.');
     if (!$('#ro').checked) return err('Centang pernyataan kepemilikan foto/resep terlebih dahulu.');
@@ -224,7 +226,7 @@ const lastGet = () => { try { return sessionStorage.getItem(LAST) || ''; } catch
 const lastSet = h => { try { h ? sessionStorage.setItem(LAST, h) : sessionStorage.removeItem(LAST); } catch { /* abaikan */ } };
 if (!location.hash && lastGet()) history.replaceState(null, '', location.pathname + location.search + '#' + lastGet());
 
-function route() {
+function route() { //mengtur pindah hal route
   const h = location.hash.slice(1);
   lastSet(h);
   if (h === 'bagikan') return shareView();
@@ -237,6 +239,6 @@ function route() {
   if (h) lastSet('');
   listView();
 }
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', route); //jlnkan hal resep
 window.scrollTo(0, 0);
 buildNav(); route();
