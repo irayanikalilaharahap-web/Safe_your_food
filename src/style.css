@@ -197,7 +197,7 @@ body.bahan .pk:hover{transform:none}
 .eye .off{display:none}.eye.show .on{display:none}.eye.show .off{display:block}
 
 /* ===== Perbaikan layout mobile: tidak loncat saat pindah halaman ===== */
-html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh}
 main{min-height:calc(100vh - 140px);min-height:calc(100dvh - 140px)}
 .authcard{min-height:430px}
